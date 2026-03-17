@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="az" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Admin Panel - Mesajlar</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link href="https://fonts.googleapis.com/css?family=Playfair+Display:400,700,900|Rubik:300,400,700"
+        rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/bootstrap.css}">
+    <link rel="stylesheet" th:href="@{/fonts/fontawesome/css/font-awesome.min.css}">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .admin-wrapper {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .admin-card {
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            padding: 32px;
+            margin-bottom: 32px;
+        }
+
+        .admin-card h2 {
+            font-family: 'Playfair Display', serif;
+            color: #1a1a1a;
+            margin-bottom: 24px;
+            border-bottom: 2px solid #f4b214;
+            padding-bottom: 12px;
+        }
+
+        .table thead {
+            background-color: #1a1a1a;
+            color: #f4b214;
+        }
+
+        .table thead th {
+            border: none;
+            font-weight: 600;
+            padding: 14px;
+        }
+
+        .table tbody tr:hover {
+            background-color: #fffbf0;
+        }
+
+        .admin-nav {
+            background: #1a1a1a;
+            padding: 14px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .admin-nav a {
+            color: #f4b214;
+            text-decoration: none;
+            font-weight: 600;
+            margin-right: 20px;
+            font-family: 'Rubik', sans-serif;
+        }
+
+        .admin-nav a:hover {
+            color: #fff;
+        }
+
+        .admin-nav .brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            color: #fff;
+        }
+
+        .badge-unread {
+            background-color: #dc3545;
+            color: #fff;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 11px;
+        }
+
+        .row-unread {
+            background-color: #fffde7 !important;
+            font-weight: 500;
+        }
+
+        .btn-gold {
+            background-color: #f4b214;
+            border: none;
+            color: #fff;
+            font-weight: 600;
+            padding: 6px 16px;
+            border-radius: 4px;
+        }
+
+        .btn-gold:hover {
+            background-color: #d9990e;
+            color: #fff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Admin Nav -->
+    <div class="admin-nav">
+        <span class="brand">LuxuryHotel <small style="color:#f4b214;font-size:13px;">Admin Panel</small></span>
+        <div>
+            <a th:href="@{/admin/campaigns}">Kampaniyalar</a>
+            <a th:href="@{/admin/reservations}">Rezervasiyalar</a>
+            <a th:href="@{/admin/messages}">
+                Mesajlar
+                <span th:if="${unreadCount > 0}" class="badge-unread" th:text="${unreadCount}"></span>
+            </a>
+            <a th:href="@{/admin/blog}">Blog</a>
+            <a th:href="@{/}" style="color:#aaa;">&#8592; Sayta Qayıt</a>
+        </div>
+    </div>
+
+    <div class="admin-wrapper">
+        <div class="admin-card">
+            <h2><i class="fa fa-envelope" style="color:#f4b214;"></i> Əlaqə Mesajları
+                <small th:if="${unreadCount > 0}" class="text-danger ml-2"
+                    th:text="'(' + ${unreadCount} + ' oxunmamış)'"></small>
+            </h2>
+
+            <div th:if="${messages == null or #lists.isEmpty(messages)}" class="alert alert-info">
+                Hələ heç bir mesaj yoxdur.
+            </div>
+
+            <div th:if="${messages != null and not #lists.isEmpty(messages)}" class="table-responsive">
+                <table class="table table-bordered table-hover">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Ad</th>
+                            <th>E-mail</th>
+                            <th>Mesaj</th>
+                            <th>Tarix</th>
+                            <th>Status</th>
+                            <th>Əməliyyat</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="msg : ${messages}" th:classappend="${!msg.read} ? 'row-unread' : ''">
+                            <td th:text="${msg.id}"></td>
+                            <td th:text="${msg.name}"></td>
+                            <td><a th:href="'mailto:' + ${msg.email}" th:text="${msg.email}"></a></td>
+                            <td style="max-width:300px; word-wrap:break-word;" th:text="${msg.message}"></td>
+                            <td th:text="${#temporals.format(msg.sentAt, 'dd.MM.yyyy HH:mm')}"></td>
+                            <td>
+                                <span th:if="${msg.read}" class="badge badge-success">Oxunub</span>
+                                <span th:unless="${msg.read}" class="badge badge-warning">Oxunmayıb</span>
+                            </td>
+                            <td>
+                                <form th:if="${!msg.read}" th:action="@{/admin/messages/mark-read/{id}(id=${msg.id})}"
+                                    method="post" style="display:inline;">
+                                    <button type="submit" class="btn btn-gold btn-sm">
+                                        <i class="fa fa-check"></i>
+                                    </button>
+                                </form>
+                                <form th:action="@{/admin/messages/delete/{id}(id=${msg.id})}" method="post"
+                                    style="display:inline;" onsubmit="return confirm('Bu mesajı silmək istəyirsiniz?')">
+                                    <button type="submit" class="btn btn-danger btn-sm">
+                                        <i class="fa fa-trash"></i>
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script th:src="@{/js/jquery-3.2.1.min.js}"></script>
+    <script th:src="@{/js/bootstrap.min.js}"></script>
+</body>
+
+</html>

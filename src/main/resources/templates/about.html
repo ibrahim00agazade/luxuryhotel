@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.w3.org/1999/xhtml">
+
+<head>
+    <title th:text="#{brand.name}">LuxuryHotel a Hotel Template</title>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <link href="https://fonts.googleapis.com/css?family=Playfair+Display:400,700,900|Rubik:300,400,700"
+        rel="stylesheet">
+
+    <link rel="stylesheet" th:href="@{/css/bootstrap.css}">
+    <link rel="stylesheet" th:href="@{/css/animate.css}">
+    <link rel="stylesheet" th:href="@{/css/owl.carousel.min.css}">
+    <link rel="stylesheet" th:href="@{/fonts/ionicons/css/ionicons.min.css}">
+    <link rel="stylesheet" th:href="@{/fonts/fontawesome/css/font-awesome.min.css}">
+    <link rel="stylesheet" th:href="@{/css/magnific-popup.css}">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+    <div th:if="${activeCampaigns != null and not #lists.isEmpty(activeCampaigns)}"
+        style="background-color: #f4b214; width: 100%; text-align: center; padding: 10px; z-index: 1000; position: relative;">
+        <div th:each="camp : ${activeCampaigns}" style="display: inline-block; margin: 0 15px; color: #000;">
+            <i class="fa fa-bullhorn"></i>
+            <strong th:text="${camp.title()}"></strong> -
+            <span th:text="${camp.description()}"></span>
+            <strong style="color: #d90429; margin-left: 8px;">(Endirim: <span
+                    th:text="${camp.discountPercentage()}"></span>%)</strong>
+        </div>
+    </div>
+
+    <header>
+        <div class="banner">
+            <h1 th:text="#{campaign.banner}">Kampaniyalar</h1>
+        </div>
+        <nav class="navbar navbar-expand-lg navbar-light bg-light">
+            <a class="navbar-brand" th:href="@{/}" th:text="#{brand.name}">Luxury Hotel</a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item"><a class="nav-link" th:href="@{/about}" th:text="#{nav.about}">Haqqımızda</a>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/blog}" th:text="#{nav.blog}">Bloq</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/contact}" th:text="#{nav.contact}">Əlaqə</a>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/booknow}" th:text="#{nav.book}">Rezervasiya</a>
+                    </li>
+
+                    <li class="nav-item" sec:authorize="isAnonymous()">
+                        <a class="nav-link" th:href="@{/login}" th:text="#{nav.login}">Login</a>
+                    </li>
+                    <li class="nav-item" sec:authorize="isAnonymous()">
+                        <a class="nav-link" th:href="@{/register}" th:text="#{nav.register}">Register</a>
+                    </li>
+                    <li class="nav-item" sec:authorize="isAuthenticated()">
+                        <a class="nav-link" th:href="@{/reservations/my}" th:text="#{nav.my_reservations}">My
+                            Reservations</a>
+                    </li>
+                    <li class="nav-item" sec:authorize="isAuthenticated()" style="display: flex; align-items: center;">
+                        <form th:action="@{/logout}" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-link nav-link p-0 border-0"
+                                th:text="#{nav.logout}">Logout</button>
+                        </form>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="languageDropdown" role="button"
+                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" th:text="#{nav.language}">
+                            Dil Seçimi
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="languageDropdown">
+                            <a class="dropdown-item" href="?lang=az" th:text="#{lang.az}">AZ</a>
+                            <a class="dropdown-item" href="?lang=en" th:text="#{lang.en}">EN</a>
+                            <a class="dropdown-item" href="?lang=ru" th:text="#{lang.ru}">RU</a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+    <section class="site-hero site-hero-innerpage overlay" data-stellar-background-ratio="0.5"
+        th:style="'background-image: url(' + @{/images/big_image_1.jpg} + ');'">
+        <div class="container">
+            <div class="row align-items-center site-hero-inner justify-content-center">
+                <div class="col-md-12 text-center">
+
+                    <div class="mb-5 element-animate">
+                        <h1 th:text="#{about.title}">About Luxury Hotel</h1>
+                        <p th:text="#{about.subtitle}">Discover our world's #1 Luxury Room For VIP.</p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="site-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-4">
+                    <div class="heading-wrap  element-animate">
+                        <h4 class="sub-heading" th:text="#{about.story.subheading}">Stay with our luxury rooms</h4>
+                        <h2 class="heading" th:text="#{about.story.heading}">Our Story</h2>
+                        <p class="" th:text="#{about.story.paragraph1}">Lorem ipsum dolor sit amet...</p>
+
+                        <p th:text="#{about.story.paragraph2}">Lorem ipsum dolor sit amet...</p>
+
+                        <p th:text="#{about.story.paragraph3}">Lorem ipsum dolor sit amet...</p>
+
+                    </div>
+                </div>
+                <div class="col-md-1"></div>
+                <div class="col-md-7">
+                    <img th:src="@{/images/f_img_1.png}" alt="Image placeholder" class="img-md-fluid">
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="site-section bg-light">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-md-12 heading-wrap text-center">
+                    <h4 class="sub-heading" th:text="#{staff.subheading}">Our Kind Staff</h4>
+                    <h2 class="heading" th:text="#{staff.heading}">Our Staff</h2>
+                </div>
+            </div>
+            <div class="row ">
+                <div class="col-md-4">
+                    <div class="post-entry">
+                        <img th:src="@{/images/person_1.jpg}" alt="Image placeholder" class="img-fluid">
+                        <div class="body-text">
+                            <div class="category" th:text="#{staff.category.staff}">Staff</div>
+                            <h3 class="mb-3"><a href="#">Michelle Aguilar</a></h3>
+                            <p class="mb-4" th:text="#{about.story.paragraph2}">Lorem ipsum dolor sit amet...</p>
+                            <p><a href="#" class="btn btn-primary btn-outline-primary btn-sm"
+                                    th:text="#{staff.read_bio}">Read Bio</a></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="post-entry">
+                        <img th:src="@{/images/person_2.jpg}" alt="Image placeholder" class="img-fluid">
+                        <div class="body-text">
+                            <div class="category" th:text="#{staff.category.staff}">Staff</div>
+                            <h3 class="mb-3"><a href="#">Chris Standworth</a></h3>
+                            <p class="mb-4" th:text="#{about.story.paragraph2}">Lorem ipsum dolor sit amet, consectetur
+                                adipisicing elit. Ipsum deserunt illo quis similique dolore voluptatem culpa voluptas
+                                rerum, dolor totam.</p>
+                            <p><a href="#" class="btn btn-primary btn-outline-primary btn-sm"
+                                    th:text="#{staff.read_bio}">Read Bio</a></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="post-entry">
+                        <img th:src="@{/images/person_3.jpg}" alt="Image placeholder" class="img-fluid">
+                        <div class="body-text">
+                            <div class="category" th:text="#{staff.category.cook}">Cook</div>
+                            <h3 class="mb-3"><a href="#">Rob McDonald</a></h3>
+                            <p class="mb-4" th:text="#{about.story.paragraph2}">Lorem ipsum dolor sit amet, consectetur
+                                adipisicing elit. Ipsum deserunt illo quis similique dolore voluptatem culpa voluptas
+                                rerum, dolor totam.</p>
+                            <p><a href="#" class="btn btn-primary btn-outline-primary btn-sm"
+                                    th:text="#{staff.read_bio}">Read Bio</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="section-cover" data-stellar-background-ratio="0.5"
+        th:style="'background-image: url(' + @{/images/img_5.jpg} + ');'">
+        <div class="container">
+            <div class="row justify-content-center align-items-center intro">
+                <div class="col-md-9 text-center element-animate">
+                    <h2 th:text="#{relax.heading}">Relax and Enjoy your Holiday</h2>
+                    <p class="lead mb-5" th:text="#{relax.subtitle}">Lorem ipsum dolor sit amet...</p>
+                    <div class="btn-play-wrap"><a href="https://vimeo.com/channels/staffpicks/93951774"
+                            class="btn-play popup-vimeo "><span class="ion-ios-play"></span></a></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-md-4">
+                    <h3 class="text-uppercase" th:text="#{phone_support.title}">Phone Support</h3>
+                    <p th:text="#{phone_support.subtitle}">24/7 Call us now.</p>
+                    <p class="lead"><a href="tel://+994515985444" th:text="#{phone_support.phone}">+994 51 598 54 44</a>
+                    </p>
+                </div>
+                <div class="col-md-4">
+                    <h3 class="text-uppercase" th:text="#{connect.title}">Connect With Us</h3>
+                    <p th:text="#{connect.follow_us}">Follow us on social media</p>
+                    <div class="social-links">
+                        <a href="#" class="p-3"><i class="fa fa-facebook"></i></a>
+                        <a href="#" class="p-3"><i class="fa fa-twitter"></i></a>
+                        <a href="#" class="p-3"><i class="fa fa-instagram"></i></a>
+                        <a href="https://youtube.com/shorts/e-nSWPNsPRA?si=49ojEQFn58f_5cFC" target="_blank"
+                            class="btn btn-danger btn-sm" style="background-color: #dc3545; border:none;">
+                            <i class="fa fa-youtube-play"></i> <span th:text="#{connect.youtube}">YOUTUBE</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <h3 class="text-uppercase" th:text="#{newsletter.title}">Newsletter</h3>
+                    <p th:text="#{newsletter.subtitle}">Subscribe to stay updated.</p>
+                    <form action="#" class="subscribe">
+                        <div class="form-group d-flex">
+                            <input type="email" class="form-control" th:placeholder="#{newsletter.placeholder}"
+                                placeholder="Enter email">
+                            <button type="submit" class="btn btn-outline-dark ml-2"
+                                th:text="#{newsletter.subscribe}">SUBSCRIBE</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://t.me/Luxuryhotel_bot" target="_blank"
+        style="position: fixed; bottom: 30px; right: 30px; background-color: #0088cc; color: white; padding: 15px 25px; border-radius: 50px; text-decoration: none; z-index: 9999; box-shadow: 0 4px 15px rgba(0,0,0,0.3); font-weight: bold; display: flex; align-items: center; gap: 10px;">
+        <i class="fa fa-telegram" style="font-size: 24px;"></i>
+        <span th:text="#{telegram.support_text}">Telegram Support 7/24</span>
+    </a>
+
+    <div id="loader" class="show fullscreen"><svg class="circular" width="48px" height="48px">
+            <circle class="path-bg" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke="#eeeeee" />
+            <circle class="path" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke-miterlimit="10"
+                stroke="#f4b214" />
+        </svg></div>
+
+    <script th:src="@{/js/jquery-3.2.1.min.js}"></script>
+    <script th:src="@{/js/jquery-migrate-3.0.0.js}"></script>
+    <script th:src="@{/js/popper.min.js}"></script>
+    <script th:src="@{/js/bootstrap.min.js}"></script>
+    <script th:src="@{/js/owl.carousel.min.js}"></script>
+    <script th:src="@{/js/jquery.waypoints.min.js}"></script>
+    <script th:src="@{/js/jquery.stellar.min.js}"></script>
+    <script th:src="@{/js/jquery.magnific-popup.min.js}"></script>
+    <script th:src="@{/js/magnific-popup-options.js}"></script>
+    <script th:src="@{/js/main.js}"></script>
+</body>
+
+</html>

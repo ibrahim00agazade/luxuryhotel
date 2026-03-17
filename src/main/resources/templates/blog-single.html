@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml" xmlns:sec="http://www.w3.org/1999/xhtml">
+
+<head>
+  <title>LuxuryHotel a Hotel Template</title>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <link href="https://fonts.googleapis.com/css?family=Playfair+Display:400,700,900|Rubik:300,400,700" rel="stylesheet">
+
+  <link rel="stylesheet" th:href="@{/css/bootstrap.css}">
+  <link rel="stylesheet" th:href="@{/css/animate.css}">
+  <link rel="stylesheet" th:href="@{/css/owl.carousel.min.css}">
+
+  <link rel="stylesheet" th:href="@{/fonts/ionicons/css/ionicons.min.css}">
+  <link rel="stylesheet" th:href="@{/fonts/fontawesome/css/font-awesome.min.css}">
+  <link rel="stylesheet" th:href="@{/css/magnific-popup.css}">
+
+  <!-- Theme Style -->
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+  <div th:if="${activeCampaigns != null and not #lists.isEmpty(activeCampaigns)}"
+    style="background-color: #f4b214; width: 100%; text-align: center; padding: 10px; z-index: 1000; position: relative;">
+    <div th:each="camp : ${activeCampaigns}" style="display: inline-block; margin: 0 15px; color: #000;">
+      <i class="fa fa-bullhorn"></i>
+      <strong th:text="${camp.title()}"></strong> -
+      <span th:text="${camp.description()}"></span>
+      <strong style="color: #d90429; margin-left: 8px;">(Endirim: <span
+          th:text="${camp.discountPercentage()}"></span>%)</strong>
+    </div>
+  </div>
+
+  <header>
+    <div class="banner">
+      <h1 th:text="#{campaign.banner}">Kampaniyalar</h1>
+    </div>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+      <a class="navbar-brand" th:href="@{/}" th:text="#{brand.name}">Luxury Hotel</a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item"><a class="nav-link" th:href="@{/}" th:text="#{nav.home}">Home</a></li>
+          <li class="nav-item"><a class="nav-link" th:href="@{/about}" th:text="#{nav.about}">About</a></li>
+          <li class="nav-item"><a class="nav-link" th:href="@{/blog}" th:text="#{nav.blog}">Blog</a></li>
+          <li class="nav-item"><a class="nav-link" th:href="@{/contact}" th:text="#{nav.contact}">Contact</a></li>
+          <li class="nav-item"><a class="nav-link" th:href="@{/booknow}" th:text="#{nav.book}">Book Now</a></li>
+
+          <li class="nav-item" sec:authorize="isAnonymous()">
+            <a class="nav-link" th:href="@{/login}" th:text="#{nav.login}">Login</a>
+          </li>
+          <li class="nav-item" sec:authorize="isAnonymous()">
+            <a class="nav-link" th:href="@{/register}" th:text="#{nav.register}">Register</a>
+          </li>
+          <li class="nav-item" sec:authorize="isAuthenticated()">
+            <a class="nav-link" th:href="@{/reservations/my}" th:text="#{nav.my_reservations}">My Reservations</a>
+          </li>
+          <li class="nav-item" sec:authorize="isAuthenticated()" style="display: flex; align-items: center;">
+            <form th:action="@{/logout}" method="post" class="d-inline">
+              <button type="submit" class="btn btn-link nav-link p-0 border-0" th:text="#{nav.logout}">Logout</button>
+            </form>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="languageDropdown" role="button" data-toggle="dropdown"
+              aria-haspopup="true" aria-expanded="false" th:text="#{nav.language}">Dil Seçimi</a>
+            <div class="dropdown-menu" aria-labelledby="languageDropdown">
+              <a class="dropdown-item" href="?lang=az" th:text="#{lang.az}">AZ</a>
+              <a class="dropdown-item" href="?lang=en" th:text="#{lang.en}">EN</a>
+              <a class="dropdown-item" href="?lang=ru" th:text="#{lang.ru}">RU</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+  <section class="site-hero site-hero-innerpage overlay" data-stellar-background-ratio="0.5"
+    th:style="'background-image: url(' + @{/images/big_image_1.jpg} + ');'">
+    <div class="container">
+      <div class="row align-items-center site-hero-inner justify-content-center">
+        <div class="col-md-12 text-center">
+
+          <div class="mb-5 element-animate">
+            <h1>News &amp; Events</h1>
+            <p>Read our daily news and events of our luxury hotel.</p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- END section -->
+
+  <section class="site-section py-lg">
+    <div class="container">
+
+      <div class="row blog-entries">
+        <div class="col-md-12 col-lg-8 main-content">
+          <h1 class="mb-4">There’s a Cool New Way for Men to Wear Socks and Sandals</h1>
+          <div class="post-meta">
+            <span class="category">Food</span>
+            <span class="mr-2">March 15, 2018 </span> &bullet;
+            <span class="ml-2"><span class="fa fa-comments"></span> 3</span>
+          </div>
+          <div class="post-content-body">
+            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Praesentium nam quas inventore, ut iure iste
+              modi eos adipisci ad ea itaque labore earum autem nobis et numquam, minima eius. Nam eius, non unde ut aut
+              sunt eveniet rerum repellendus porro.</p>
+            <p>Sint ab voluptates itaque, ipsum porro qui obcaecati cumque quas sit vel. Voluptatum provident id quis
+              quo. Eveniet maiores perferendis officia veniam est laborum, expedita fuga doloribus natus repellendus
+              dolorem ab similique sint eius cupiditate necessitatibus, magni nesciunt ex eos.</p>
+            <p>Quis eius aspernatur, eaque culpa cumque reiciendis, nobis at earum assumenda similique ut? Aperiam vel
+              aut, ex exercitationem eos consequuntur eaque culpa totam, deserunt, aspernatur quae eveniet hic provident
+              ullam tempora error repudiandae sapiente illum rerum itaque voluptatem. Commodi, sequi.</p>
+            <div class="row mb-5">
+              <div class="col-md-12 mb-4 element-animate">
+                <img th:src="@{/images/img_1.jpg}" alt="Image placeholder" class="img-fluid">
+              </div>
+              <div class="col-md-6 mb-4 element-animate">
+                <img th:src="@{/images/img_2.jpg}" alt="Image placeholder" class="img-fluid">
+              </div>
+              <div class="col-md-6 mb-4 element-animate">
+                <img th:src="@{/images/img_3.jpg}" alt="Image placeholder" class="img-fluid">
+              </div>
+            </div>
+            <p>Quibusdam autem, quas molestias recusandae aperiam molestiae modi qui ipsam vel. Placeat tenetur
+              veritatis tempore quos impedit dicta, error autem, quae sint inventore ipsa quidem. Quo voluptate quisquam
+              reiciendis, minus, animi minima eum officia doloremque repellat eos, odio doloribus cum.</p>
+            <p>Temporibus quo dolore veritatis doloribus delectus dolores perspiciatis recusandae ducimus, nisi quod,
+              incidunt ut quaerat, magnam cupiditate. Aut, laboriosam magnam, nobis dolore fugiat impedit necessitatibus
+              nisi cupiditate, quas repellat itaque molestias sit libero voluptas eveniet omnis illo ullam dolorem
+              minima.</p>
+            <p>Porro amet accusantium libero fugit totam, deserunt ipsa, dolorem, vero expedita illo similique saepe
+              nisi deleniti. Cumque, laboriosam, porro! Facilis voluptatem sequi nulla quidem, provident eius quos
+              pariatur maxime sapiente illo nostrum quibusdam aliquid fugiat! Earum quod fuga id officia.</p>
+            <p>Illo magnam at dolore ad enim fugiat ut maxime facilis autem, nulla cumque quis commodi eos nisi unde
+              soluta, ipsa eius aspernatur sint atque! Nihil, eveniet illo ea, mollitia fuga accusamus dolor dolorem
+              perspiciatis rerum hic, consectetur error rem aspernatur!</p>
+
+            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Temporibus magni explicabo id molestiae, minima
+              quas assumenda consectetur, nobis neque rem, incidunt quam tempore perferendis provident obcaecati
+              sapiente, animi vel expedita omnis quae ipsa! Obcaecati eligendi sed odio labore vero reiciendis facere
+              accusamus molestias eaque impedit, consequuntur quae fuga vitae fugit?</p>
+          </div>
+
+
+          <div class="pt-5">
+            <p>Categories: <a href="#">Food</a>, <a href="#">Travel</a> Tags: <a href="#">#manila</a>, <a
+                href="#">#asia</a></p>
+          </div>
+
+
+          <div class="pt-5">
+            <h3 class="mb-5">6 Comments</h3>
+            <ul class="comment-list">
+              <li class="comment">
+                <div class="vcard">
+                  <img th:src="@{/images/person_1.jpg}" alt="Image placeholder">
+                </div>
+                <div class="comment-body">
+                  <h3>Jean Doe</h3>
+                  <div class="meta">January 9, 2018 at 2:21pm</div>
+                  <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Pariatur quidem laborum necessitatibus,
+                    ipsam impedit vitae autem, eum officia, fugiat saepe enim sapiente iste iure! Quam voluptas earum
+                    impedit necessitatibus, nihil?</p>
+                  <p><a href="#" class="reply">Reply</a></p>
+                </div>
+              </li>
+
+              <li class="comment">
+                <div class="vcard">
+                  <img th:src="@{/images/person_1.jpg}" alt="Image placeholder">
+                </div>
+                <div class="comment-body">
+                  <h3>Jean Doe</h3>
+                  <div class="meta">January 9, 2018 at 2:21pm</div>
+                  <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Pariatur quidem laborum necessitatibus,
+                    ipsam impedit vitae autem, eum officia, fugiat saepe enim sapiente iste iure! Quam voluptas earum
+                    impedit necessitatibus, nihil?</p>
+                  <p><a href="#" class="reply">Reply</a></p>
+                </div>
+
+                <ul class="children">
+                  <li class="comment">
+                    <div class="vcard">
+                      <img th:src="@{/images/person_1.jpg}" alt="Image placeholder">
+                    </div>
+                    <div class="comment-body">
+                      <h3>Jean Doe</h3>
+                      <div class="meta">January 9, 2018 at 2:21pm</div>
+                      <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Pariatur quidem laborum
+                        necessitatibus, ipsam impedit vitae autem, eum officia, fugiat saepe enim sapiente iste iure!
+                        Quam voluptas earum impedit necessitatibus, nihil?</p>
+                      <p><a href="#" class="reply">Reply</a></p>
+                    </div>
+
+
+                    <ul class="children">
+                      <li class="comment">
+                        <div class="vcard">
+                          <img th:src="@{/images/person_1.jpg}" alt="Image placeholder">
+                        </div>
+                        <div class="comment-body">
+                          <h3>Jean Doe</h3>
+                          <div class="meta">January 9, 2018 at 2:21pm</div>
+                          <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Pariatur quidem laborum
+                            necessitatibus, ipsam impedit vitae autem, eum officia, fugiat saepe enim sapiente iste
+                            iure! Quam voluptas earum impedit necessitatibus, nihil?</p>
+                          <p><a href="#" class="reply">Reply</a></p>
+                        </div>
+
+                        <ul class="children">
+                          <li class="comment">
+                            <div class="vcard">
+                              <img th:src="@{/images/person_1.jpg}" alt="Image placeholder">
+                            </div>
+                            <div class="comment-body">
+                              <h3>Jean Doe</h3>
+                              <div class="meta">January 9, 2018 at 2:21pm</div>
+                              <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Pariatur quidem laborum
+                                necessitatibus, ipsam impedit vitae autem, eum officia, fugiat saepe enim sapiente iste
+                                iure! Quam voluptas earum impedit necessitatibus, nihil?</p>
+                              <p><a href="#" class="reply">Reply</a></p>
+                            </div>
+                          </li>
+                        </ul>
+                      </li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
+
+              <li class="comment">
+                <div class="vcard">
+                  <img th:src="@{/images/person_1.jpg}" alt="Image placeholder">
+                </div>
+                <div class="comment-body">
+                  <h3>Jean Doe</h3>
+                  <div class="meta">January 9, 2018 at 2:21pm</div>
+                  <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Pariatur quidem laborum necessitatibus,
+                    ipsam impedit vitae autem, eum officia, fugiat saepe enim sapiente iste iure! Quam voluptas earum
+                    impedit necessitatibus, nihil?</p>
+                  <p><a href="#" class="reply">Reply</a></p>
+                </div>
+              </li>
+            </ul>
+            <!-- END comment-list -->
+
+            <div class="comment-form-wrap pt-5">
+              <h3 class="mb-5">Leave a comment</h3>
+              <form action="#" class="p-5 bg-light">
+                <div class="form-group">
+                  <label for="name">Name *</label>
+                  <input type="text" class="form-control" id="name">
+                </div>
+                <div class="form-group">
+                  <label for="email">Email *</label>
+                  <input type="email" class="form-control" id="email">
+                </div>
+                <div class="form-group">
+                  <label for="website">Website</label>
+                  <input type="url" class="form-control" id="website">
+                </div>
+
+                <div class="form-group">
+                  <label for="message">Message</label>
+                  <textarea name="" id="message" cols="30" rows="10" class="form-control"></textarea>
+                </div>
+                <div class="form-group">
+                  <input type="submit" value="Post Comment" class="btn btn-primary">
+                </div>
+
+              </form>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- END main-content -->
+
+        <div class="col-md-12 col-lg-4 sidebar">
+          <div class="sidebar-box search-form-wrap">
+            <form action="#" class="search-form">
+              <div class="form-group">
+                <span class="icon fa fa-search"></span>
+                <input type="text" class="form-control" id="s" placeholder="Search...">
+              </div>
+            </form>
+          </div>
+          <!-- END sidebar-box -->
+
+          <div class="sidebar-box">
+            <h3 class="heading">Popular Posts</h3>
+            <div class="post-entry-sidebar">
+              <ul>
+                <li>
+                  <a href="">
+                    <img th:src="@{/images/img_1.jpg}" alt="Image placeholder" class="mr-4">
+                    <div class="text">
+                      <h4>There’s a Cool New Way for Men to Wear Socks and Sandals</h4>
+                      <div class="post-meta">
+                        <span class="mr-2">March 15, 2018 </span> &bullet;
+                        <span class="ml-2"><span class="fa fa-comments"></span> 3</span>
+                      </div>
+                    </div>
+                  </a>
+                </li>
+                <li>
+                  <a href="">
+                    <img th:src="@{/images/img_1.jpg}" alt="Image placeholder" class="mr-4">
+                    <div class="text">
+                      <h4>There’s a Cool New Way for Men to Wear Socks and Sandals</h4>
+                      <div class="post-meta">
+                        <span class="mr-2">March 15, 2018 </span> &bullet;
+                        <span class="ml-2"><span class="fa fa-comments"></span> 3</span>
+                      </div>
+                    </div>
+                  </a>
+                </li>
+                <li>
+                  <a href="">
+                    <img th:src="@{/images/img_1.jpg}" alt="Image placeholder" class="mr-4">
+                    <div class="text">
+                      <h4>There’s a Cool New Way for Men to Wear Socks and Sandals</h4>
+                      <div class="post-meta">
+                        <span class="mr-2">March 15, 2018 </span> &bullet;
+                        <span class="ml-2"><span class="fa fa-comments"></span> 3</span>
+                      </div>
+                    </div>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <!-- END sidebar-box -->
+
+          <div class="sidebar-box">
+            <h3 class="heading">Categories</h3>
+            <ul class="categories">
+              <li><a href="#">Courses <span>(12)</span></a></li>
+              <li><a href="#">News <span>(22)</span></a></li>
+              <li><a href="#">Design <span>(37)</span></a></li>
+              <li><a href="#">HTML <span>(42)</span></a></li>
+              <li><a href="#">Web Development <span>(14)</span></a></li>
+            </ul>
+          </div>
+          <!-- END sidebar-box -->
+
+          <div class="sidebar-box">
+            <h3 class="heading">Tags</h3>
+            <ul class="tags">
+              <li><a href="#">Travel</a></li>
+              <li><a href="#">Adventure</a></li>
+              <li><a href="#">Food</a></li>
+              <li><a href="#">Lifestyle</a></li>
+              <li><a href="#">Business</a></li>
+              <li><a href="#">Freelancing</a></li>
+              <li><a href="#">Travel</a></li>
+              <li><a href="#">Adventure</a></li>
+              <li><a href="#">Food</a></li>
+              <li><a href="#">Lifestyle</a></li>
+              <li><a href="#">Business</a></li>
+              <li><a href="#">Freelancing</a></li>
+            </ul>
+          </div>
+        </div>
+        <!-- END sidebar -->
+
+      </div>
+    </div>
+  </section>
+
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-md-4">
+          <h3 class="text-uppercase" th:text="#{phone_support.title}">Phone Support</h3>
+          <p th:text="#{phone_support.subtitle}">24/7 Call us now.</p>
+          <p class="lead"><a href="tel://+994515985444" th:text="#{phone_support.phone}">+994 51 598 54 44</a></p>
+        </div>
+        <div class="col-md-4">
+          <h3 class="text-uppercase" th:text="#{connect.title}">Connect With Us</h3>
+          <p th:text="#{connect.follow_us}">Follow us on social media</p>
+          <div class="social-links">
+            <a href="#" class="p-3"><i class="fa fa-facebook"></i></a>
+            <a href="#" class="p-3"><i class="fa fa-twitter"></i></a>
+            <a href="#" class="p-3"><i class="fa fa-instagram"></i></a>
+            <a href="https://youtube.com/shorts/e-nSWPNsPRA?si=49ojEQFn58f_5cFC" target="_blank"
+              class="btn btn-danger btn-sm" style="background-color: #dc3545; border:none;">
+              <i class="fa fa-youtube-play"></i> <span th:text="#{connect.youtube}">YOUTUBE</span>
+            </a>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <h3 class="text-uppercase" th:text="#{newsletter.title}">Newsletter</h3>
+          <p th:text="#{newsletter.subtitle}">Subscribe to stay updated.</p>
+          <form action="#" class="subscribe">
+            <div class="form-group d-flex">
+              <input type="email" class="form-control" th:placeholder="#{newsletter.placeholder}"
+                placeholder="Enter email">
+              <button type="submit" class="btn btn-outline-dark ml-2"
+                th:text="#{newsletter.subscribe}">SUBSCRIBE</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <!-- END footer -->
+
+  <a href="https://t.me/Luxuryhotel_bot" target="_blank"
+    style="position: fixed; bottom: 30px; right: 30px; background-color: #0088cc; color: white; padding: 15px 25px; border-radius: 50px; text-decoration: none; z-index: 9999; box-shadow: 0 4px 15px rgba(0,0,0,0.3); font-weight: bold; display: flex; align-items: center; gap: 10px;">
+    <i class="fa fa-telegram" style="font-size: 24px;"></i>
+    <span th:text="#{telegram.support_text}">Telegram Support 7/24</span>
+  </a>
+
+  <!-- loader -->
+  <div id="loader" class="show fullscreen"><svg class="circular" width="48px" height="48px">
+      <circle class="path-bg" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke="#eeeeee" />
+      <circle class="path" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke-miterlimit="10"
+        stroke="#f4b214" />
+    </svg></div>
+
+  <script th:src="@{/js/jquery-3.2.1.min.js}"></script>
+  <script th:src="@{/js/jquery-migrate-3.0.0.js}"></script>
+  <script th:src="@{/js/popper.min.js}"></script>
+  <script th:src="@{/js/bootstrap.min.js}"></script>
+  <script th:src="@{/js/owl.carousel.min.js}"></script>
+  <script th:src="@{/js/jquery.waypoints.min.js}"></script>
+  <script th:src="@{/js/jquery.stellar.min.js}"></script>
+
+  <script th:src="@{/js/jquery.magnific-popup.min.js}"></script>
+  <script th:src="@{/js/magnific-popup-options.js}"></script>
+
+  <script th:src="@{/js/main.js}"></script>
+</body>
+
+</html>

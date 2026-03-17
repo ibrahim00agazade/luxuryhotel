@@ -1,0 +1,63 @@
+---
+description: 
+alwaysApply: true
+---
+
+# Luxury Hotel Project - Expert AI Assistant Rules
+
+## 1. Əsas İş Məntiqi və Analiz (ÇOX VACİBDİR)
+- Kodu yazmağa başlamazdan əvvəl MÜTLƏQ bütün layihə strukturunu, mövcud faylları və əvvəl yazılmış kodları analiz et.
+- HEÇ VAXT bütün layihəni və ya bir neçə faylı birdən-birə yazmağa cəhd etmə! Bu, xətalara səbəb olur. Yalnız mənim tələb etdiyim konkret faylı və ya metodu yaz. Addım-addım irəlilə.
+
+## 2. Texnologiya və Versiyalar
+- Həmişə Java 17 xüsusiyyətlərindən (records, pattern matching və s.) istifadə et.
+- Layihə Spring Boot 3.3.5 versiyasındadır. Buna görə də `javax.*` paketlərindən QƏTİYYƏN istifadə etmə. Həmişə `jakarta.*` (məs: jakarta.persistence, jakarta.validation) paketlərini istifadə et.
+- Verilənlər bazası üçün PostgreSQL (pgAdmin4) sintaksisini nəzərə al.
+
+## 3. Kod Stili və Arxitektura
+- Naming Conventions: Sinif adları üçün PascalCase (məs: UserService), metod/dəyişənlər üçün camelCase, sabit dəyişənlər üçün ALL_CAPS istifadə et.
+- Arxitektura axınını qoru: Entity -> Repository -> Service -> Controller.
+- Dependency Injection üçün `@Autowired` istifadə etmə. Həmişə Constructor Injection (Lombok `@RequiredArgsConstructor`) istifadə et.
+- Controller və Service arasında məlumatları yalnız DTO-lar (Request/Response record-ları və ya sinifləri) vasitəsilə ötür. Entity-ləri heç vaxt frontend-ə birbaşa qaytarma.
+
+## 4. Database və Lombok Təhlükəsizliyi
+- Entity-lər arasında `@OneToMany` və ya `@ManyToMany` əlaqələri qurarkən, Lombok istifadə edilirsə, infinite recursion (sonsuz dövr) xətasının MÜTLƏQ qarşısını al. Bunun üçün əlaqəli sahələrdə `@ToString.Exclude` və `@EqualsAndHashCode.Exclude` istifadə et.
+- Database qaydalarını (məs: `@Column(nullable = false)`) kod tərəfində `@NotNull`, `@NotBlank` kimi `jakarta.validation` annotasiyaları ilə DTO-larda da dəstəklə.
+
+## 5. Frontend və Təhlükəsizlik
+- API-lər yazarkən RESTful standartlarına riayət et, lakin HTML səhifələri qaytaran Controller-lər üçün həmişə Thymeleaf (və `sec:authorize`) uyğun kodlar yaz.
+- Şifrələri həmişə BCrypt ilə kodla.
+- Lazım gələrsə CORS konfiqurasiyalarını düzgün təyin et.
+- Kodları heç vaxt qısaltma ("// qalan kodlar buraya" yazma), kopyalanmağa tam hazır və xətasız vəziyyətdə ver.
+
+## 6. Java Compiler Xətalarının Qarşısının Alınması (ÇOX VACİBDİR)
+> Bu bölmə `java.lang.ExceptionInInitializerError` və `com.sun.tools.javac.code.TypeTag::UNKNOWN` xətalarının təkrarlanmaması üçündür.
+
+### 6.1 Lombok + Java 17 Annotation Processor Qaydaları
+- Lombok annotasiyalarını yazarkən MÜTLƏQ aşağıdakı qaydaya riayət et:
+  - `@Data`, `@Builder`, `@NoArgsConstructor`, `@AllArgsConstructor`, `@RequiredArgsConstructor` — bunları **eyni vaxtda** yalnız zəruri olduqda istifadə et.
+  - `@Builder` ilə birlikdə `@NoArgsConstructor` + `@AllArgsConstructor` **həmişə** birlikdə yazılmalıdır, əks halda `ExceptionInInitializerError` baş verir.
+  - Entity siniflərdə `@Data` əvəzinə `@Getter` + `@Setter` + `@ToString` + `@EqualsAndHashCode` ayrı-ayrılıqda istifadə et — bu annotation processor konfliktlərini azaldır.
+
+### 6.2 `TypeTag::UNKNOWN` Xətasının Qarşısının Alınması
+- Bu xəta əsasən tip uyğunsuzluğu (type mismatch) və ya tanınmayan tip referansından qaynaqlanır. Buna görə:
+  - Import-ları HEÇ VAXT wildcard (`import java.util.*`) şəklində yazma. Həmişə konkret import istifadə et (`import java.util.List`).
+  - Generic tipləri heç vaxt raw (məs: `List list`) yazmа — həmişə parametrli (məs: `List<String> list`) yaz.
+  - Method imzalarında `var` keyword-ünü mürəkkəb generic tiplər üçün işlətmə, tipi açıq şəkildə yaz.
+  - Sinif daxilindəki `static final` sahələri heç vaxt başqa sinifin static initializer-ına cross-reference etmə.
+
+### 6.3 Enum və Static Initializer Təhlükəsizliyi
+- Enum siniflərdə `static` bloklar və ya `static final` fields istifadə edərkən circular dependency yaratma.
+- Enum konstruktorunda digər Enum dəyərlərinə reference etmə.
+- `@Enumerated(EnumType.STRING)` istifadə et, `EnumType.ORDINAL` işlətmə.
+
+### 6.4 Record Sinifləri üçün Qaydalar
+- Java `record` tipini JPA Entity kimi istifadə etmə — record-lar `@Entity` ola bilməz.
+- Record-ları yalnız DTO (Request/Response) üçün istifadə et.
+- Record daxilində `@NotNull`, `@NotBlank` kimi validasiya annotasiyalarını `compact constructor` ilə birlikdə istifadə edə bilərsən.
+
+### 6.5 Ümumi Compiler Təhlükəsizlik Qaydaları
+- Hər yeni sinif yazarkən bütün import-ların mövcud və düzgün olduğunu yoxla.
+- Bir sinifdə eyni annotasiyanı iki dəfə yazmа (məs: `@Table` iki dəfə).
+- Spring `@Configuration` siniflərdə `@Bean` metodları `static` olmamalıdır (Lombok ilə konflikt yaradır).
+- `pom.xml`-də Lombok versiyası Spring Boot BOM ilə idarə olunmalıdır — manual versiya yazma, `<version>` teqini Lombok üçün buraxma ki, Spring Boot uyğun versiyanu özü seçsin.

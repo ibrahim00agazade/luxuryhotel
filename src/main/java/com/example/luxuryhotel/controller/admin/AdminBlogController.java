@@ -1,0 +1,15 @@
+package com.example.luxuryhotel.controller.admin;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+
+@Controller
+@RequestMapping("/admin/blog")
+public class AdminBlogController {
+
+    @GetMapping
+    public String blogAdmin() {
+        return "admin/blog";
+    }
+}

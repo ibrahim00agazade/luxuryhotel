@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.w3.org/1999/xhtml">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title th:text="#{nav.book}">Book Now</title>
+    <link href="https://fonts.googleapis.com/css?family=Playfair+Display:400,700,900|Rubik:300,400,700"
+        rel="stylesheet">
+
+    <link rel="stylesheet" th:href="@{/css/bootstrap.css}">
+    <link rel="stylesheet" th:href="@{/css/animate.css}">
+    <link rel="stylesheet" th:href="@{/css/owl.carousel.min.css}">
+
+    <link rel="stylesheet" th:href="@{/fonts/ionicons/css/ionicons.min.css}">
+    <link rel="stylesheet" th:href="@{/fonts/fontawesome/css/font-awesome.min.css}">
+    <link rel="stylesheet" th:href="@{/css/magnific-popup.css}">
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <style>
+        .security-badge {
+            color: #28a745;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        .price-summary {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+
+        .payment-options {
+            margin: 20px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div th:if="${activeCampaigns != null and not #lists.isEmpty(activeCampaigns)}"
+        style="background-color: #f4b214; width: 100%; text-align: center; padding: 10px; z-index: 1000; position: relative;">
+        <div th:each="camp : ${activeCampaigns}" style="display: inline-block; margin: 0 15px; color: #000;">
+            <i class="fa fa-bullhorn"></i>
+            <strong th:text="${camp.title()}"></strong> -
+            <span th:text="${camp.description()}"></span>
+            <strong style="color: #d90429; margin-left: 8px;">(Endirim: <span
+                    th:text="${camp.discountPercentage()}"></span>%)</strong>
+        </div>
+    </div>
+
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light bg-light">
+            <a class="navbar-brand" th:href="@{/}" th:text="#{brand.name}">Luxury Hotel</a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item"><a class="nav-link" th:href="@{/}" th:text="#{nav.home}">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/about}" th:text="#{nav.about}">About</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/rooms}" th:text="#{nav.rooms}">Rooms</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/blog}" th:text="#{nav.blog}">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/contact}" th:text="#{nav.contact}">Contact</a>
+                    </li>
+
+                    <li class="nav-item" sec:authorize="isAnonymous()">
+                        <a class="nav-link" th:href="@{/login}" th:text="#{nav.login}">Login</a>
+                    </li>
+                    <li class="nav-item" sec:authorize="isAnonymous()">
+                        <a class="nav-link" th:href="@{/register}" th:text="#{nav.register}">Register</a>
+                    </li>
+                    <li class="nav-item" sec:authorize="isAuthenticated()">
+                        <a class="nav-link" th:href="@{/reservations/my}" th:text="#{nav.my_reservations}">My
+                            Reservations</a>
+                    </li>
+                    <li class="nav-item" sec:authorize="isAuthenticated()" style="display: flex; align-items: center;">
+                        <form th:action="@{/logout}" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-link nav-link p-0 border-0"
+                                th:text="#{nav.logout}">Logout</button>
+                        </form>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="languageDropdown" role="button"
+                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
+                            th:text="#{nav.language}">Dil Seçimi</a>
+                        <div class="dropdown-menu" aria-labelledby="languageDropdown">
+                            <a class="dropdown-item" href="?lang=az" th:text="#{lang.az}">AZ</a>
+                            <a class="dropdown-item" href="?lang=en" th:text="#{lang.en}">EN</a>
+                            <a class="dropdown-item" href="?lang=ru" th:text="#{lang.ru}">RU</a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <section class="site-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto card shadow p-5 mt-5 mb-5">
+                    <h2 class="mb-4 text-center" th:text="#{reservation.form.details}">Reservation Details</h2>
+                    <form th:action="@{/booknow}" method="post" id="reservationForm">
+                        <!-- No hidden roomId here: the <select name="roomId"> below owns the POST value -->
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label class="form-label" th:text="#{reservation.form.room}">Room</label>
+                                    <select class="form-control" id="roomSelect" name="roomId" required>
+                                        <option value="">---</option>
+                                        <th:block th:each="room : ${rooms}">
+                                            <option th:value="${room.id}" th:data-price="${room.pricePerNight}"
+                                                th:text="${room.type} + ' - $' + ${room.pricePerNight}"
+                                                th:selected="${room.id == roomId}">
+                                            </option>
+                                        </th:block>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label class="form-label" th:text="#{reservation.form.guests}">Guests</label>
+                                    <select class="form-control" name="guestCount" id="guestCount">
+                                        <option value="1">1</option>
+                                        <option value="2">2</option>
+                                        <option value="3">3</option>
+                                        <option value="4">4</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label class="form-label" th:text="#{reservation.form.checkin}">Check-In</label>
+                                    <input type="date" class="form-control" id="checkInDate" name="checkInDate"
+                                        required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label class="form-label" th:text="#{reservation.form.checkout}">Check-Out</label>
+                                    <input type="date" class="form-control" id="checkOutDate" name="checkOutDate"
+                                        required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="price-summary bg-light p-3 rounded mt-3 mb-4">
+                            <div class="row align-items-center">
+                                <div class="col-md-6">
+                                    <p class="mb-1"><strong th:text="#{reservation.form.pricepernight}">Price per
+                                            night</strong>: $<span id="pricePerNight">0.00</span></p>
+                                </div>
+                                <div class="col-md-6 text-md-right">
+                                    <h4 class="mb-0"><strong th:text="#{reservation.form.total}">Total Price</strong>:
+                                        $<span id="totalPriceDisplay">0.00</span></h4>
+                                    <input type="hidden" name="totalPrice" id="totalPriceInput">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card shadow-sm p-4 mt-3 mb-4">
+                            <div class="payment-options mb-4">
+                                <label class="form-label font-weight-bold" th:text="#{reservation.form.paymenttype}">Payment
+                                    Type</label>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="paymentType" id="paymentCredit"
+                                        value="CREDIT_CARD" checked onchange="toggleCardSection()">
+                                    <label class="form-check-label" for="paymentCredit"
+                                        th:text="#{reservation.form.creditcard}">Credit Card</label>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="paymentType" id="paymentDebit"
+                                        value="DEBIT_CARD" onchange="toggleCardSection()">
+                                    <label class="form-check-label" for="paymentDebit"
+                                        th:text="#{reservation.form.debitcard}">Debit Card</label>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="paymentType" id="paymentHotel"
+                                        value="PAY_AT_HOTEL" onchange="toggleCardSection()">
+                                    <label class="form-check-label" for="paymentHotel"
+                                        th:text="#{reservation.form.payathotel}">Pay at Hotel</label>
+                                </div>
+                            </div>
+
+                            <div id="cardSection">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="form-group mb-3">
+                                            <label class="form-label" th:text="#{reservation.form.cardnumber}">Card
+                                                Number</label>
+                                            <input type="text" class="form-control" name="cardNumber" id="cardNumber"
+                                                placeholder="1234 5678 9012 3456" maxlength="19">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group mb-3">
+                                            <label class="form-label" th:text="#{reservation.form.expire}">Expiry
+                                                Date</label>
+                                            <input type="text" class="form-control" name="expiryDate" placeholder="MM/YY"
+                                                maxlength="5">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group mb-3">
+                                            <label class="form-label" th:text="#{reservation.form.cvv}">CVV</label>
+                                            <input type="text" class="form-control" name="cvv" placeholder="123"
+                                                maxlength="4">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="text-center">
+                                    <small class="text-success"><i class="fa fa-lock"></i> Secured 256-bit encryption</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block text-uppercase font-weight-bold py-3 btn-book-now"
+                            th:text="#{reservation.form.submit}">BOOK NOW</button>
+                    </form>
+                    <div th:if="${error}" class="alert alert-danger mt-3" th:text="${error}">Error</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-md-4">
+                    <h3 class="text-uppercase" th:text="#{phone_support.title}">Phone Support</h3>
+                    <p th:text="#{phone_support.subtitle}">24/7 Call us now.</p>
+                    <p class="lead"><a href="tel://+994515985444" th:text="#{phone_support.phone}">+994 51 598 54 44</a>
+                    </p>
+                </div>
+                <div class="col-md-4">
+                    <h3 class="text-uppercase" th:text="#{connect.title}">Connect With Us</h3>
+                    <p th:text="#{connect.follow_us}">Follow us on social media</p>
+                    <div class="social-links">
+                        <a href="#" class="p-3"><i class="fa fa-facebook"></i></a>
+                        <a href="#" class="p-3"><i class="fa fa-twitter"></i></a>
+                        <a href="#" class="p-3"><i class="fa fa-instagram"></i></a>
+                        <a href="https://youtube.com/shorts/e-nSWPNsPRA?si=49ojEQFn58f_5cFC" target="_blank"
+                            class="btn btn-danger btn-sm" style="background-color: #dc3545; border:none;">
+                            <i class="fa fa-youtube-play"></i> <span th:text="#{connect.youtube}">YOUTUBE</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <h3 class="text-uppercase" th:text="#{newsletter.title}">Newsletter</h3>
+                    <p th:text="#{newsletter.subtitle}">Subscribe to stay updated.</p>
+                    <form action="#" class="subscribe">
+                        <div class="form-group d-flex">
+                            <input type="email" class="form-control" th:placeholder="#{newsletter.placeholder}"
+                                placeholder="Enter email">
+                            <button type="submit" class="btn btn-outline-dark ml-2"
+                                th:text="#{newsletter.subscribe}">SUBSCRIBE</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://t.me/Luxuryhotel_bot" target="_blank"
+        style="position: fixed; bottom: 30px; right: 30px; background-color: #0088cc; color: white; padding: 15px 25px; border-radius: 50px; text-decoration: none; z-index: 9999; box-shadow: 0 4px 15px rgba(0,0,0,0.3); font-weight: bold; display: flex; align-items: center; gap: 10px;">
+        <i class="fa fa-telegram" style="font-size: 24px;"></i>
+        <span th:text="#{telegram.support_text}">Telegram Support 7/24</span>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script th:src="@{/js/jquery-3.2.1.min.js}"></script>
+    <script th:src="@{/js/bootstrap.min.js}"></script>
+
+    <style>
+        .btn-book-now {
+            background-color: #cda274;
+            border: none;
+            color: white;
+            transition: background-color 0.3s ease;
+        }
+        .btn-book-now:hover {
+            background-color: #b89165;
+            color: white;
+        }
+    </style>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const roomSelect = document.getElementById('roomSelect');
+            const checkInInput = document.getElementById('checkInDate');
+            const checkOutInput = document.getElementById('checkOutDate');
+            const pricePerNightSpan = document.getElementById('pricePerNight');
+            const totalPriceDisplay = document.getElementById('totalPriceDisplay');
+            const totalPriceInput = document.getElementById('totalPriceInput');
+
+            function calculateTotal() {
+                const roomPrice = parseFloat(roomSelect.options[roomSelect.selectedIndex]?.dataset.price) || 0;
+                const checkInDate = new Date(checkInInput.value);
+                const checkOutDate = new Date(checkOutInput.value);
+
+                pricePerNightSpan.textContent = roomPrice.toFixed(2);
+
+                if (isNaN(checkInDate.getTime()) || isNaN(checkOutDate.getTime())) {
+                    totalPriceDisplay.textContent = "0.00";
+                    totalPriceInput.value = "0";
+                    return;
+                }
+
+                let diffTime = checkOutDate - checkInDate;
+                let diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+                if (diffDays < 1) diffDays = 1;
+
+                const total = diffDays * roomPrice;
+                totalPriceDisplay.textContent = total.toFixed(2);
+                totalPriceInput.value = total.toFixed(2);
+            }
+
+            roomSelect.addEventListener('change', calculateTotal);
+            checkInInput.addEventListener('change', calculateTotal);
+            checkOutInput.addEventListener('change', calculateTotal);
+
+            // Initial calculation
+            calculateTotal();
+        });
+
+        function toggleCardSection() {
+            const paymentTypeInput = document.querySelector('input[name="paymentType"]:checked');
+            if (!paymentTypeInput) return;
+            const paymentType = paymentTypeInput.value;
+            const cardSection = document.getElementById('cardSection');
+            if (cardSection) {
+                cardSection.style.display = (paymentType === 'PAY_AT_HOTEL') ? 'none' : 'block';
+            }
+        }
+
+        // Initialize display
+        window.addEventListener('load', toggleCardSection);
+    </script>
+
+</body>
+
+</html>

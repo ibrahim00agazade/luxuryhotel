@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Rezervasiya Statistikaları</title>
+    <link th:href="@{/css/bootstrap.css}" rel="stylesheet">
+    <link th:href="@{/css/style.css}" rel="stylesheet">
+    <style>
+        .stats-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+            background-color: #f9f9f9;
+        }
+        .stats-card h3 {
+            margin: 0;
+            font-size: 1.5rem;
+            color: #333;
+        }
+        .stats-card p {
+            margin: 5px 0 0;
+            font-size: 1.2rem;
+            color: #555;
+        }
+        .table-container {
+            margin-top: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        table th, table td {
+            padding: 10px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+        table th {
+            background-color: #f4f4f4;
+        }
+        table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+<div class="container mt-4">
+    <h1 class="text-center mb-4">Rezervasiya Statistikaları</h1>
+
+    <!-- Statistik Kartlar -->
+    <div class="row">
+        <div class="col-md-4">
+            <div class="stats-card">
+                <h3>Son 1 Ay</h3>
+                <p>Rezervasiya sayı: <strong th:text="${stats.lastMonthCount()}"></strong></p>
+                <p>Gəlir: <strong th:text="${stats.lastMonthRevenue()} + ' ₼'"></strong></p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stats-card">
+                <h3>Son 6 Ay</h3>
+                <p>Rezervasiya sayı: <strong th:text="${stats.lastSixMonthsCount()}"></strong></p>
+                <p>Gəlir: <strong th:text="${stats.lastSixMonthsRevenue()} + ' ₼'"></strong></p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stats-card">
+                <h3>Son 1 İl</h3>
+                <p>Rezervasiya sayı: <strong th:text="${stats.lastYearCount()}"></strong></p>
+                <p>Gəlir: <strong th:text="${stats.lastYearRevenue()} + ' ₼'"></strong></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rezervasiya Cədvəli -->
+    <div class="table-container">
+        <h2 class="mb-3">Rezervasiya Siyahısı</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Otaq Nömrəsi</th>
+                <th>Otaq Tipi</th>
+                <th>Giriş Tarixi</th>
+                <th>Çıxış Tarixi</th>
+                <th>Ümumi Qiymət</th>
+                <th>Status</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="res : ${reservations}">
+                <td th:text="${res.id}"></td>
+                <td th:text="${res.roomNumber}"></td>
+                <td th:text="${res.roomType}"></td>
+                <td th:text="${res.checkInDate}"></td>
+                <td th:text="${res.checkOutDate}"></td>
+                <td th:text="${res.totalPrice + ' ₼'}"></td>
+                <td th:text="${res.status}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>
